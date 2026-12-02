@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎨 AI ART LAB – 7-MINUTE CHALLENGE!</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-navy: #0b1120;
+      --panel-slate: #162033;
+      --surface-white: #ffffff;
+      --ink-dark: #0f172a;
+      --ink-muted: #475569;
+      --blue: #2563eb;
+      --blue-bright: #38bdf8;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --purple: #7c3aed;
+      --pink: #ec4899;
+      --yellow: #fde047;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: radial-gradient(circle at top, #1e1b4b 0%, #0b1120 75%);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 24px;
+      gap: 14px;
+    }
+
+    h1, h2, h3, .title-font {
+      font-family: 'Fredoka', sans-serif;
+      letter-spacing: 0.5px;
+    }
+
+    /* ================= TOP HEADER ================= */
+    .top-header {
+      width: 100%;
+      max-width: 1320px;
+      background: var(--panel-slate);
+      border: 3px solid #334155;
+      border-radius: 26px;
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+      flex-shrink: 0;
+    }
+
+    .title-block h1 {
+      font-size: clamp(24px, 2.5vw, 36px);
+      line-height: 1.1;
+      background: linear-gradient(90deg, #ffffff 10%, #fde047 55%, #38bdf8 95%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .title-block p {
+      font-size: clamp(16px, 1.4vw, 22px);
+      font-weight: 800;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+
+    .timer-widget {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #090d16;
+      border: 3px solid #38bdf8;
+      border-radius: 22px;
+      padding: 8px 18px;
+    }
+
+    .timer-readout {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(28px, 2.6vw, 40px);
+      color: #38bdf8;
+      min-width: 108px;
+      text-align: center;
+    }
+
+    .timer-readout.warn { color: #fbbf24; }
+    .timer-readout.danger { color: #f87171; animation: pulse 0.9s infinite; }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+
+    .t-btn {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 20px;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      color: #ffffff;
+      background: var(--blue);
+      transition: transform 0.15s;
+    }
+
+    .t-btn:hover { transform: scale(1.04); }
+    .t-btn.reset { background: #475569; }
+
+    /* ================= 4-LEVEL STEP BAR ================= */
+    .step-bar {
+      width: 100%;
+      max-width: 1320px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .step-pill {
+      background: var(--panel-slate);
+      border: 3px solid #334155;
+      border-radius: 20px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(18px, 1.5vw, 24px);
+      color: #94a3b8;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .step-pill.unlocked {
+      color: #ffffff;
+      border-color: #64748b;
+    }
+
+    .step-pill.active {
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      border-color: #fde047;
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.45);
+    }
+
+    .step-pill.done {
+      border-color: #10b981;
+    }
+
+    /* ================= MAIN SINGLE-SCREEN STAGE ================= */
+    .stage-card {
+      width: 100%;
+      max-width: 1320px;
+      flex: 1;
+      background: var(--surface-white);
+      color: var(--ink-dark);
+      border-radius: 32px;
+      border: 5px solid #38bdf8;
+      padding: 26px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stage-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .stage-heading {
+      font-size: clamp(30px, 3vw, 46px);
+      color: var(--ink-dark);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .time-tag {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 22px;
+      padding: 8px 20px;
+      border-radius: 999px;
+      color: #ffffff;
+    }
+
+    /* ================= LEVEL 1: PLAN ================= */
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin: 14px 0;
+    }
+
+    .slot-box {
+      background: #f1f5f9;
+      border: 3px solid #cbd5e1;
+      border-radius: 24px;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .slot-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 24px;
+      color: var(--blue);
+      text-align: center;
+    }
+
+    .choice-chip {
+      background: #ffffff;
+      border: 3px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink-dark);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+    }
+
+    .choice-chip:hover {
+      border-color: var(--blue);
+      transform: scale(1.02);
+    }
+
+    .choice-chip.selected {
+      background: var(--blue);
+      border-color: #1d4ed8;
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+    }
+
+    .example-bar {
+      background: #0f172a;
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .example-prompt-text {
+      font-size: clamp(20px, 1.8vw, 25px);
+      font-weight: 800;
+      color: #fde047;
+      flex: 1;
+    }
+
+    .btn-try-example {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 22px;
+      padding: 12px 24px;
+      border-radius: 16px;
+      border: 3px solid #38bdf8;
+      background: #1e293b;
+      color: #38bdf8;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+
+    .btn-try-example:hover {
+      background: #38bdf8;
+      color: #0f172a;
+    }
+
+    /* ================= LEVEL 2: CREATE ================= */
+    .worlds-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin: 14px 0;
+    }
+
+    .world-card {
+      background: #f8fafc;
+      border: 4px solid #cbd5e1;
+      border-radius: 28px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .world-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--green);
+      box-shadow: 0 14px 28px rgba(16, 185, 129, 0.2);
+    }
+
+    .world-card.selected {
+      border-color: var(--green);
+      background: #ecfdf5;
+      box-shadow: 0 0 0 5px rgba(16, 185, 129, 0.25);
+    }
+
+    .world-svg-wrap {
+      width: 100%;
+      height: 190px;
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .world-label {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(22px, 2vw, 28px);
+      color: var(--ink-dark);
+      text-align: center;
+    }
+
+    /* AI Generating Overlay & Result Banner */
+    .generating-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.94);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      z-index: 20;
+      border-radius: 26px;
+    }
+
+    .spinner-ring {
+      width: 84px;
+      height: 84px;
+      border: 8px solid rgba(56, 189, 248, 0.25);
+      border-top-color: #fde047;
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .result-strip {
+      background: #ecfdf5;
+      border: 3px solid #10b981;
+      border-radius: 20px;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      font-size: 22px;
+      font-weight: 800;
+      color: #065f46;
+      text-align: center;
+    }
+
+    /* ================= LEVEL 3: INSPECT ================= */
+    .inspect-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 28px;
+      align-items: center;
+      margin: 10px 0;
+    }
+
+    .artwork-frame {
+      background: #0f172a;
+      border: 5px solid var(--amber);
+      border-radius: 28px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      color: #ffffff;
+    }
+
+    .artwork-frame .art-box {
+      width: 100%;
+      height: 230px;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .artwork-caption {
+      font-size: 20px;
+      font-weight: 800;
+      color: #fde047;
+      text-align: center;
+    }
+
+    .checks-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .check-card {
+      background: #fffbeb;
+      border: 3px solid #fcd34d;
+      border-radius: 20px;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: clamp(22px, 2vw, 27px);
+      font-weight: 800;
+      color: var(--ink-dark);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .check-card:hover {
+      transform: translateX(4px);
+      border-color: var(--amber);
+    }
+
+    .check-card.checked {
+      background: #dcfce7;
+      border-color: #10b981;
+      color: #065f46;
+    }
+
+    .check-pill {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 20px;
+      padding: 6px 18px;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #b45309;
+    }
+
+    .check-card.checked .check-pill {
+      background: #10b981;
+      color: #ffffff;
+    }
+
+    /* ================= LEVEL 4: SHARE ================= */
+    .share-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 28px;
+      align-items: center;
+      margin: 10px 0;
+    }
+
+    .share-mission-card {
+      background: linear-gradient(135deg, #4c1d95, #7c3aed);
+      color: #ffffff;
+      border-radius: 28px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 18px;
+      box-shadow: 0 14px 30px rgba(124, 58, 237, 0.35);
+    }
+
+    .share-mission-card h3 {
+      font-size: clamp(28px, 2.5vw, 38px);
+      color: #fde047;
+      line-height: 1.2;
+    }
+
+    .share-prompt-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 18px;
+      padding: 16px 20px;
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .closing-banner {
+      background: #fef08a;
+      border: 4px solid #eab308;
+      border-radius: 22px;
+      padding: 14px 24px;
+      text-align: center;
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(24px, 2.4vw, 34px);
+      color: var(--ink-dark);
+    }
+
+    /* ================= STAGE FOOTER ================= */
+    .stage-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 10px;
+    }
+
+    .btn-next {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(22px, 2vw, 28px);
+      padding: 16px 34px;
+      border: none;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      color: #ffffff;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.4);
+      transition: transform 0.15s, opacity 0.15s;
+      margin-left: auto;
+    }
+
+    .btn-next:hover:not(:disabled) {
+      transform: scale(1.04);
+    }
+
+    .btn-next:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .btn-replay {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 24px;
+      padding: 14px 28px;
+      border: 3px solid #cbd5e1;
+      border-radius: 18px;
+      background: #f1f5f9;
+      color: var(--ink-dark);
+      cursor: pointer;
+    }
+
+    .btn-replay:hover {
+      background: #e2e8f0;
+    }
+
+    /* Confetti Canvas */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    @media (max-width: 960px) {
+      .step-bar, .formula-grid, .worlds-grid, .inspect-grid, .share-grid {
+        grid-template-columns: 1fr;
+      }
+      body {
+        height: auto;
+        overflow-y: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- TOP HEADER -->
+  <header class="top-header">
+    <div class="title-block">
+      <h1>🎨 AI ART LAB – 7-MINUTE CHALLENGE!</h1>
+      <p>AI Image Creator – Create, Inspect &amp; Share!</p>
+    </div>
+
+    <div class="timer-widget">
+      <span id="timerText" class="timer-readout">07:00</span>
+      <button id="startPauseBtn" class="t-btn">▶ Start</button>
+      <button id="resetBtn" class="t-btn reset">↺ Reset</button>
+    </div>
+  </header>
+
+  <!-- 4-LEVEL STEP PROGRESS BAR -->
+  <nav class="step-bar" aria-label="4 Levels">
+    <button class="step-pill unlocked active" id="pill-1" onclick="goLevel(1)">1️⃣ PLAN</button>
+    <button class="step-pill" id="pill-2" onclick="goLevel(2)">2️⃣ CREATE</button>
+    <button class="step-pill" id="pill-3" onclick="goLevel(3)">3️⃣ INSPECT</button>
+    <button class="step-pill" id="pill-4" onclick="goLevel(4)">4️⃣ SHARE</button>
+  </nav>
+
+  <!-- MAIN SINGLE-SCREEN LEVEL CARD -->
+  <main class="stage-card" id="stageCard"></main>
+
+  <script>
+    const state = {
+      level: 1,
+      unlocked: 1,
+      subject: "",
+      details: "",
+      style: "",
+      world: "",
+      isGenerating: false,
+      checks: [false, false, false, false]
+    };
+
+    /* ================= CUSTOM SVG ARTWORKS ================= */
+    const worldSVGs = {
+      "FUTURE CLASSROOM": `
+        <svg viewBox="0 0 400 220" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="bgClass" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1d4ed8"/>
+              <stop offset="50%" stop-color="#38bdf8"/>
+              <stop offset="100%" stop-color="#818cf8"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="220" fill="url(#bgClass)"/>
+          <!-- Smart Screen -->
+          <rect x="40" y="24" width="180" height="100" rx="14" fill="#0f172a" stroke="#fde047" stroke-width="4"/>
+          <circle cx="95" cy="74" r="24" fill="#38bdf8" opacity="0.8"/>
+          <rect x="135" y="52" width="65" height="12" rx="6" fill="#fde047"/>
+          <rect x="135" y="74" width="50" height="12" rx="6" fill="#34d399"/>
+          <!-- Friendly Robot -->
+          <rect x="255" y="68" width="90" height="82" rx="22" fill="#ffffff"/>
+          <rect x="270" y="84" width="60" height="34" rx="12" fill="#0f172a"/>
+          <circle cx="288" cy="101" r="7" fill="#38bdf8"/>
+          <circle cx="312" cy="101" r="7" fill="#38bdf8"/>
+          <path d="M290 132 Q300 142 310 132" stroke="#2563eb" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <line x1="300" y1="68" x2="300" y2="44" stroke="#fde047" stroke-width="5"/>
+          <circle cx="300" cy="38" r="9" fill="#fde047"/>
+          <!-- Floating Desk -->
+          <ellipse cx="200" cy="195" rx="165" ry="20" fill="#1e3a8a"/>
+        </svg>
+      `,
+      "OCEAN WORLD": `
+        <svg viewBox="0 0 400 220" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="bgOcean" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0284c7"/>
+              <stop offset="60%" stop-color="#06b6d4"/>
+              <stop offset="100%" stop-color="#0f766e"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="220" fill="url(#bgOcean)"/>
+          <!-- Sunbeams & Bubbles -->
+          <circle cx="70" cy="50" r="10" fill="#ffffff" opacity="0.45"/>
+          <circle cx="95" cy="85" r="7" fill="#ffffff" opacity="0.45"/>
+          <circle cx="330" cy="55" r="12" fill="#ffffff" opacity="0.45"/>
+          <!-- Coral Reef -->
+          <path d="M20 220 Q40 150 65 185 Q90 130 115 220 Z" fill="#f43f5e"/>
+          <path d="M295 220 Q320 140 345 180 Q365 145 385 220 Z" fill="#fb923c"/>
+          <!-- Yellow Submarine / Sea Explorer -->
+          <ellipse cx="205" cy="115" rx="78" ry="42" fill="#fde047"/>
+          <rect x="180" y="58" width="46" height="24" rx="10" fill="#f59e0b"/>
+          <circle cx="175" cy="115" r="14" fill="#0f172a" stroke="#ffffff" stroke-width="4"/>
+          <circle cx="215" cy="115" r="14" fill="#0f172a" stroke="#ffffff" stroke-width="4"/>
+          <polygon points="118,115 95,95 95,135" fill="#f59e0b"/>
+          <!-- Friendly Fish -->
+          <ellipse cx="95" cy="145" rx="22" ry="13" fill="#a855f7"/>
+          <polygon points="73,145 58,133 58,157" fill="#a855f7"/>
+        </svg>
+      `,
+      "GREEN PLANET": `
+        <svg viewBox="0 0 400 220" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="bgSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#38bdf8"/>
+              <stop offset="100%" stop-color="#bae6fd"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="220" fill="url(#bgSky)"/>
+          <!-- Bright Sun -->
+          <circle cx="335" cy="52" r="28" fill="#fde047"/>
+          <!-- Green Hills -->
+          <ellipse cx="130" cy="215" rx="190" ry="70" fill="#22c55e"/>
+          <ellipse cx="300" cy="220" rx="180" ry="65" fill="#16a34a"/>
+          <!-- Eco Solar Dome -->
+          <path d="M125 165 A65 65 0 0 1 255 165 Z" fill="#ffffff" stroke="#10b981" stroke-width="5"/>
+          <rect x="165" y="135" width="50" height="30" rx="8" fill="#0284c7"/>
+          <!-- Wind Turbine -->
+          <rect x="78" y="85" width="8" height="85" fill="#ffffff"/>
+          <circle cx="82" cy="85" r="7" fill="#0f172a"/>
+          <polygon points="82,85 52,55 62,48" fill="#ffffff"/>
+          <polygon points="82,85 118,75 116,88" fill="#ffffff"/>
+          <polygon points="82,85 75,122 88,122" fill="#ffffff"/>
+          <!-- Happy Trees -->
+          <rect x="295" y="140" width="12" height="32" fill="#78350f"/>
+          <circle cx="301" cy="128" r="24" fill="#15803d"/>
+        </svg>
+      `
+    };
+
+    /* ================= 7:00 COUNTDOWN TIMER ================= */
+    let seconds = 420;
+    let running = false;
+    let intervalId = null;
+
+    const timerText = document.getElementById("timerText");
+    const startPauseBtn = document.getElementById("startPauseBtn");
+    const resetBtn = document.getElementById("resetBtn");
+
+    function renderTimer() {
+      const m = Math.floor(seconds / 60);
+      const s = seconds % 60;
+      timerText.textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      timerText.classList.remove("warn", "danger");
+      if (seconds <= 60) timerText.classList.add("danger");
+      else if (seconds <= 180) timerText.classList.add("warn");
+    }
+
+    startPauseBtn.addEventListener("click", () => {
+      if (running) {
+        clearInterval(intervalId);
+        running = false;
+        startPauseBtn.textContent = "▶ Start";
+      } else {
+        running = true;
+        startPauseBtn.textContent = "⏸ Pause";
+        intervalId = setInterval(() => {
+          if (seconds > 0) {
+            seconds--;
+            renderTimer();
+          } else {
+            clearInterval(intervalId);
+            running = false;
+            startPauseBtn.textContent = "⏰ Done!";
+          }
+        }, 1000);
+      }
+    });
+
+    resetBtn.addEventListener("click", () => {
+      clearInterval(intervalId);
+      running = false;
+      seconds = 420;
+      renderTimer();
+      startPauseBtn.textContent = "▶ Start";
+    });
+
+    /* ================= NAVIGATION ================= */
+    function updateStepBar() {
+      for (let i = 1; i <= 4; i++) {
+        const pill = document.getElementById(`pill-${i}`);
+        pill.classList.remove("active", "unlocked", "done");
+        if (i <= state.unlocked) pill.classList.add("unlocked");
+        if (i < state.level) pill.classList.add("done");
+        if (i === state.level) pill.classList.add("active");
+      }
+    }
+
+    function goLevel(lvl) {
+      if (lvl > state.unlocked || state.isGenerating) return;
+      state.level = lvl;
+      updateStepBar();
+      renderStage();
+      if (lvl === 4) launchConfetti();
+    }
+
+    function unlockAndGo(nextLvl) {
+      if (nextLvl > state.unlocked) state.unlocked = nextLvl;
+      goLevel(nextLvl);
+    }
+
+    /* ================= LEVEL ACTIONS ================= */
+    function setSlot(key, val) {
+      state[key] = val;
+      renderStage();
+    }
+
+    function loadExample() {
+      state.subject = "Friendly robot";
+      state.details = "helping students in a colorful modern classroom";
+      state.style = "3D cartoon style";
+      renderStage();
+    }
+
+    function getPromptText() {
+      if (state.subject && state.details && state.style) {
+        return `${state.subject} ${state.details}, ${state.style}.`;
+      }
+      return "Friendly robot helping students in a colorful modern classroom, 3D cartoon style.";
+    }
+
+    function selectWorld(worldName) {
+      if (state.isGenerating) return;
+      state.world = worldName;
+      state.isGenerating = true;
+      renderStage();
+
+      setTimeout(() => {
+        state.isGenerating = false;
+        renderStage();
+      }, 3000);
+    }
+
+    function toggleCheck(index) {
+      state.checks[index] = !state.checks[index];
+      renderStage();
+    }
+
+    function playAgain() {
+      state.level = 1;
+      state.unlocked = 1;
+      state.subject = "";
+      state.details = "";
+      state.style = "";
+      state.world = "";
+      state.isGenerating = false;
+      state.checks = [false, false, false, false];
+      stopConfetti();
+      updateStepBar();
+      renderStage();
+    }
+
+    /* ================= STAGE RENDERER ================= */
+    function renderStage() {
+      const card = document.getElementById("stageCard");
+
+      if (state.level === 1) {
+        const subjects = ["Friendly robot", "Glowing sea turtle", "Solar treehouse"];
+        const details = [
+          "helping students in a colorful modern classroom",
+          "swimming past a bright coral reef",
+          "powering a clean green park"
+        ];
+        const styles = ["3D cartoon style", "Colorful digital art", "Storybook illustration"];
+        const canProceed = Boolean(state.subject && state.details && state.style);
+
+        card.innerHTML = `
+          <div class="stage-header">
+            <h2 class="stage-heading">1️⃣ LEVEL 1: PLAN YOUR PROMPT</h2>
+            <span class="time-tag" style="background:var(--blue);">MINUTE 1</span>
+          </div>
+
+          <div class="formula-grid">
+            <div class="slot-box">
+              <div class="slot-title">[ SUBJECT ]</div>
+              ${subjects.map(s => `
+                <button class="choice-chip ${state.subject === s ? 'selected' : ''}" onclick="setSlot('subject', '${s}')">${s}</button>
+              `).join("")}
+            </div>
+
+            <div class="slot-box">
+              <div class="slot-title">+ [ DETAILS ]</div>
+              ${details.map(d => `
+                <button class="choice-chip ${state.details === d ? 'selected' : ''}" onclick="setSlot('details', '${d}')">${d}</button>
+              `).join("")}
+            </div>
+
+            <div class="slot-box">
+              <div class="slot-title">+ [ STYLE ]</div>
+              ${styles.map(st => `
+                <button class="choice-chip ${state.style === st ? 'selected' : ''}" onclick="setSlot('style', '${st}')">${st}</button>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="example-bar">
+            <div class="example-prompt-text">
+              ${canProceed ? `✨ Your Prompt: "${getPromptText()}"` : `💡 Example: "Friendly robot helping students in a colorful modern classroom, 3D cartoon style."`}
+            </div>
+            <button class="btn-try-example" onclick="loadExample()">⚡ Try Example</button>
+          </div>
+
+          <div class="stage-footer">
+            <button class="btn-next" ${canProceed ? "" : "disabled"} onclick="unlockAndGo(2)">
+              NEXT: LEVEL 2 ➔
+            </button>
+          </div>
+        `;
+      }
+
+      if (state.level === 2) {
+        const worlds = [
+          { key: "FUTURE CLASSROOM", label: "🚀 FUTURE CLASSROOM" },
+          { key: "OCEAN WORLD", label: "🐠 OCEAN WORLD" },
+          { key: "GREEN PLANET", label: "🌍 GREEN PLANET" }
+        ];
+        const ready = Boolean(state.world && !state.isGenerating);
+
+        card.innerHTML = `
+          ${state.isGenerating ? `
+            <div class="generating-overlay">
+              <div class="spinner-ring"></div>
+              <h2 style="font-size:42px; color:#fde047;">✨ AI Generating...</h2>
+              <p style="font-size:26px; font-weight:800;">Creating ${state.world}!</p>
+            </div>
+          ` : ""}
+
+          <div class="stage-header">
+            <h2 class="stage-heading">2️⃣ LEVEL 2: PICK A WORLD &amp; CREATE</h2>
+            <span class="time-tag" style="background:var(--green);">MINUTES 2–4</span>
+          </div>
+
+          <div class="worlds-grid">
+            ${worlds.map(w => `
+              <div class="world-card ${state.world === w.key ? 'selected' : ''}" onclick="selectWorld('${w.key}')">
+                <div class="world-svg-wrap">${worldSVGs[w.key]}</div>
+                <div class="world-label">${w.label}</div>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="result-strip">
+            ${ready
+              ? `🎉 AI Image Ready: ${state.world} — "${getPromptText()}"`
+              : `👆 Tap a world card above to generate your AI image!`}
+          </div>
+
+          <div class="stage-footer">
+            <button class="btn-next" ${ready ? "" : "disabled"} onclick="unlockAndGo(3)">
+              NEXT: LEVEL 3 ➔
+            </button>
+          </div>
+        `;
+      }
+
+      if (state.level === 3) {
+        const chosenWorld = state.world || "FUTURE CLASSROOM";
+        const questions = [
+          "Is it accurate?",
+          "Is it fair?",
+          "Is it respectful?",
+          "Safe / Won't mislead?"
+        ];
+        const allChecked = state.checks.every(Boolean);
+
+        card.innerHTML = `
+          <div class="stage-header">
+            <h2 class="stage-heading">3️⃣ LEVEL 3: INSPECT YOUR IMAGE</h2>
+            <span class="time-tag" style="background:var(--amber);">MINUTES 5–6</span>
+          </div>
+
+          <div class="inspect-grid">
+            <div class="artwork-frame">
+              <div class="art-box">${worldSVGs[chosenWorld]}</div>
+              <div class="artwork-caption">${chosenWorld}</div>
+            </div>
+
+            <div class="checks-stack">
+              ${questions.map((q, idx) => `
+                <div class="check-card ${state.checks[idx] ? 'checked' : ''}" onclick="toggleCheck(${idx})">
+                  <span>${state.checks[idx] ? "✅" : "⬜"} ${q}</span>
+                  <span class="check-pill">${state.checks[idx] ? "YES!" : "TAP"}</span>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="stage-footer">
+            <button class="btn-next" ${allChecked ? "" : "disabled"} onclick="unlockAndGo(4)">
+              NEXT: LEVEL 4 ➔
+            </button>
+          </div>
+        `;
+      }
+
+      if (state.level === 4) {
+        const chosenWorld = state.world || "FUTURE CLASSROOM";
+
+        card.innerHTML = `
+          <div class="stage-header">
+            <h2 class="stage-heading">4️⃣ LEVEL 4: SHARE &amp; CELEBRATE!</h2>
+            <span class="time-tag" style="background:var(--purple);">MINUTE 7</span>
+          </div>
+
+          <div class="share-grid">
+            <div class="artwork-frame" style="border-color:var(--purple);">
+              <div class="art-box">${worldSVGs[chosenWorld]}</div>
+              <div class="artwork-caption">🏆 ${chosenWorld}</div>
+            </div>
+
+            <div class="share-mission-card">
+              <h3>🎤 Show your image and explain ONE thing you checked!</h3>
+              <div class="share-prompt-pill">"${getPromptText()}"</div>
+            </div>
+          </div>
+
+          <div class="closing-banner">
+            CREATE IT! 🔍 INSPECT IT! 🚀 SHARE IT!
+          </div>
+
+          <div class="stage-footer">
+            <button class="btn-replay" onclick="playAgain()">↺ Play Again</button>
+            <button class="btn-next" onclick="launchConfetti()">🎉 Celebrate!</button>
+          </div>
+        `;
+      }
+    }
+
+    /* ================= CELEBRATION CONFETTI ================= */
+    const canvas = document.getElementById("confettiCanvas");
+    const ctx = canvas.getContext("2d");
+    let confettiPieces = [];
+    let confettiAnim = null;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    function launchConfetti() {
+      const colors = ["#fde047", "#38bdf8", "#10b981", "#f43f5e", "#a855f7"];
+      confettiPieces = Array.from({ length: 120 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        w: Math.random() * 12 + 8,
+        h: Math.random() * 8 + 6,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        speedY: Math.random() * 4 + 3,
+        speedX: Math.random() * 2 - 1,
+        rot: Math.random() * 360
+      }));
+      if (!confettiAnim) animateConfetti();
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      confettiPieces.forEach(p => {
+        p.y += p.speedY;
+        p.x += p.speedX;
+        p.rot += 4;
+        if (p.y > canvas.height) p.y = -20;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rot * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      });
+      confettiAnim = requestAnimationFrame(animateConfetti);
+    }
+
+    function stopConfetti() {
+      cancelAnimationFrame(confettiAnim);
+      confettiAnim = null;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    // Boot Game
+    renderTimer();
+    renderStage();
+  </script>
+</body>
+</html>
